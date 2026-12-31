@@ -1,15 +1,327 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐱%3C/text%3E%3C/svg%3E" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>雲雀 Hibari — 沉静地构建，温柔地连接</title>
-    <meta name="description" content="产品设计师 · 写作者 · 安静的观察者 | 创造有呼吸感的数字空间" />
-    <script type="module" crossorigin src="/assets/index-BX4yoYSb.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BVgm0DdZ.css">
-  </head>
-  <body>
-    <div id="app"></div>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="雲雀 Hibari 的个人主页：占星工作者、写作者，和猫梨哩一起，沉静地构建，温柔地连接。" />
+<link rel="icon" href="data:," />
+<title>雲雀 Hibari — 沉静地构建，温柔地连接</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  body{background:#0a0f24}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  a{color:inherit}
+  .serif{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .spin-slow,.spin-rev,.twinkle,.floaty{animation:none !important}
+  }
+
+  /* 星盘 + 梨哩 */
+  .a{
+    position:relative;overflow:hidden;color:#efe9da;
+    background:
+      radial-gradient(1100px 620px at 85% -10%,rgba(90,80,180,.38),transparent 60%),
+      radial-gradient(900px 700px at -10% 42%,rgba(58,70,150,.30),transparent 60%),
+      radial-gradient(760px 520px at 55% 108%,rgba(160,110,60,.20),transparent 62%),
+      linear-gradient(180deg,#0a0f24 0%,#0d1330 46%,#0a0e22 100%);
+  }
+  .a .stars{position:absolute;top:0;left:0;right:0;height:min(1020px,100%);overflow:hidden;pointer-events:none;contain:layout paint}
+  .a .stars i{position:absolute;border-radius:50%;background:#fff;display:block}
+  .twinkle{animation:tw 3.4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+  .a-wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 22px}
+
+  .a-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0 6px;font-size:13px;letter-spacing:.14em;color:rgba(239,233,218,.66)}
+  .a-nav .brand{display:flex;align-items:center;gap:10px;color:#efe9da;font-size:15px}
+  .a-nav .brand .moon{color:#e8c88f;font-size:18px}
+  .a-nav nav{display:flex;gap:26px}
+  .a-nav nav a{text-decoration:none;padding:12px 2px;display:inline-block}
+  .a-nav nav a:hover{color:#e8c88f}
+  @media(max-width:560px){.a-nav nav{display:none}}
+
+  .a-hero{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center;padding:44px 0 64px}
+  @media(max-width:820px){.a-hero{grid-template-columns:1fr;padding:26px 0 48px;text-align:center}}
+  .a-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.34em;color:#d8b384;border:1px solid rgba(200,155,109,.42);border-radius:999px;padding:8px 16px 8px 20px;background:rgba(200,155,109,.08)}
+  .a h1{font-size:clamp(52px,9vw,96px);line-height:1.08;font-weight:900;letter-spacing:.04em;margin:26px 0 6px}
+  .a h1 .latin{display:block;font-size:clamp(19px,3.2vw,30px);font-weight:600;letter-spacing:.5em;color:#cdbb96;margin-top:14px}
+  .a-slogan{font-size:clamp(19px,3vw,25px);color:#e6dcc4;letter-spacing:.16em;margin-top:20px}
+  .a-slogan b{color:#e8c88f;font-weight:600}
+  .a-roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  @media(max-width:820px){.a-roles{justify-content:center}}
+  .a-roles span{font-size:13.5px;letter-spacing:.1em;padding:9px 16px;border-radius:999px;border:1px solid rgba(239,233,218,.24);color:rgba(239,233,218,.88);background:rgba(255,255,255,.04)}
+  .a-roles span:first-child{border-color:rgba(200,155,109,.65);color:#eccf9d}
+  .a-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  @media(max-width:820px){.a-cta{justify-content:center}}
+  .a-cta a,.a-cta span{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    padding:13px 24px;border-radius:999px;font-size:14.5px;letter-spacing:.06em;min-height:48px;
+  }
+  .a-cta .primary{background:linear-gradient(135deg,#dcb47e,#b9824e);color:#21150a;font-weight:700;box-shadow:0 12px 30px rgba(185,130,78,.34)}
+  .a-cta .ghost{border:1px solid rgba(239,233,218,.34);color:#efe9da;background:rgba(255,255,255,.03)}
+
+  .a-cat-stage{position:relative;width:min(440px,88vw);aspect-ratio:1;margin:0 auto}
+  .a-cat-stage svg{width:100%;height:100%;display:block;overflow:visible}
+  .spin-slow{transform-origin:220px 220px;animation:spin 90s linear infinite;will-change:transform}
+  .spin-rev{transform-origin:220px 220px;animation:spinr 130s linear infinite;will-change:transform}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinr{to{transform:rotate(-360deg)}}
+  .floaty{animation:floaty 5.5s ease-in-out infinite;will-change:transform}
+  .a.paused .spin-slow,.a.paused .spin-rev,.a.paused .floaty,.a.paused .twinkle{animation-play-state:paused}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .a-cat-caption{text-align:center;margin-top:6px;font-size:13px;letter-spacing:.28em;color:rgba(232,200,143,.85)}
+
+  .a-section{padding:52px 0 8px}
+  .a-sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+  .a-sec-head .glyph{color:#d8b384;font-size:22px}
+  .a-sec-head h2{font-size:clamp(24px,4vw,32px);letter-spacing:.14em;font-weight:600}
+  .a-sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(200,155,109,.55),transparent)}
+  .a-sec-head small{letter-spacing:.3em;color:rgba(239,233,218,.45);font-size:11px}
+
+  .a-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.a-cards{grid-template-columns:1fr}}
+  .a-card{
+    border-radius:22px;padding:26px 24px 24px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.028));
+    border:1px solid rgba(239,233,218,.14);
+  }
+  .a-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,rgba(216,179,132,.8),transparent)}
+  .a-card .no{font-size:12px;letter-spacing:.3em;color:#d8b384}
+  .a-card h3{font-size:21px;margin:14px 0 4px;letter-spacing:.02em;word-break:break-word}
+  .a-card .zh{font-size:13px;color:rgba(239,233,218,.58);letter-spacing:.18em}
+  .a-card p{margin-top:14px;font-size:14.5px;line-height:1.85;color:rgba(239,233,218,.8);font-weight:300}
+  .a-card .go{margin-top:20px;font-size:13px;letter-spacing:.14em;color:#e8c88f}
+
+  .a-lily{
+    margin-top:16px;border-radius:26px;padding:34px 30px;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,rgba(185,130,78,.26),rgba(120,78,44,.14) 55%,rgba(255,255,255,.04));
+    border:1px solid rgba(216,179,132,.4);
+    display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;
+  }
+  @media(max-width:640px){.a-lily{grid-template-columns:1fr;text-align:center;padding:30px 22px}}
+  .a-lily .paw{font-size:52px;line-height:1}
+  .a-lily h3{font-size:clamp(21px,3.6vw,27px);letter-spacing:.1em}
+  .a-lily p{margin-top:10px;font-size:14.5px;line-height:1.9;color:rgba(246,238,222,.85);font-weight:300}
+  .a-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  @media(max-width:640px){.a-links{justify-content:center}}
+  .a-links span{font-size:13.5px;padding:10px 17px;border-radius:999px;background:rgba(10,13,32,.5);border:1px solid rgba(232,200,143,.45);letter-spacing:.04em}
+  .a-links b{color:#e8c88f;font-weight:600;margin-right:7px;letter-spacing:.14em;font-size:12px}
+
+  .a-contact{text-align:center;padding:72px 0 30px}
+  .a-contact .virgo{font-size:34px;color:#d8b384}
+  .a-contact h2{font-size:clamp(26px,5vw,40px);letter-spacing:.14em;margin:16px 0 12px;font-weight:600}
+  .a-contact p{color:rgba(239,233,218,.66);font-size:14.5px;letter-spacing:.1em;line-height:1.9;font-weight:300}
+  .a-contact .mail{
+    display:inline-block;margin-top:26px;padding:15px 32px;border-radius:999px;text-decoration:none;
+    border:1px solid rgba(216,179,132,.65);color:#f2dfba;font-size:15px;letter-spacing:.05em;
+    background:rgba(200,155,109,.1);word-break:break-all;
+  }
+  .a-foot{border-top:1px solid rgba(239,233,218,.12);margin-top:56px;padding:22px 0 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.16em;color:rgba(239,233,218,.46)}
+
+</style>
+</head>
+<body>
+
+<main class="a" id="top" aria-label="雲雀 Hibari 个人主页">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="a-wrap">
+    <div class="a-nav">
+      <span class="brand serif"><span class="moon">☾</span>雲雀 Hibari</span>
+      <nav><a href="#projects">项目</a><a href="#lily">梨哩</a><a href="#contact">联系</a></nav>
+    </div>
+
+    <div class="a-hero">
+      <div>
+        <span class="a-eyebrow">♍ 处女座 · 土象</span>
+        <h1 class="serif">雲雀<span class="latin">HIBARI</span></h1>
+        <p class="a-slogan serif">沉静地构建，<b>温柔地连接</b></p>
+        <div class="a-roles">
+          <span>✦ 占星工作者</span><span>写作者</span><span>安静的观察者</span>
+        </div>
+        <div class="a-cta">
+          <span class="primary">GitHub · Hibariying</span>
+          <a class="ghost" href="mailto:hibariyingying@gmail.com">写封信给我</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="a-cat-stage" role="img" aria-label="梨哩：一只圆脸黄棕虎斑猫，坐在星盘中央">
+          <svg viewBox="0 0 440 440" aria-hidden="true">
+            <defs>
+              <radialGradient id="catFur" cx="50%" cy="38%" r="72%">
+                <stop offset="0%" stop-color="#e3b57c"/><stop offset="62%" stop-color="#cf9a5c"/><stop offset="100%" stop-color="#b37c42"/>
+              </radialGradient>
+              <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#e8c88f" stop-opacity=".30"/><stop offset="70%" stop-color="#e8c88f" stop-opacity=".07"/><stop offset="100%" stop-color="#e8c88f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="220" cy="220" r="212" fill="url(#glowA)"/>
+            <g class="spin-slow" fill="none" stroke="#c89b6d" stroke-opacity=".55">
+              <circle cx="220" cy="220" r="204" stroke-width="1" stroke-dasharray="2 7"/>
+              <circle cx="220" cy="220" r="168" stroke-width="1" stroke-opacity=".35"/>
+            </g>
+            <g class="spin-rev" fill="none" stroke="#8fa0d8" stroke-opacity=".4">
+              <circle cx="220" cy="220" r="186" stroke-width="1" stroke-dasharray="26 14"/>
+            </g>
+            <g id="zodiacGlyphs" font-size="19" text-anchor="middle"></g>
+            <!-- 梨哩 -->
+            <g class="floaty">
+              <path d="M128 150 L112 66 Q110 50 126 58 L196 96 Z" fill="#c08a4e"/>
+              <path d="M312 150 L328 66 Q330 50 314 58 L244 96 Z" fill="#c08a4e"/>
+              <path d="M136 132 L126 82 L178 106 Z" fill="#e5b8a4"/>
+              <path d="M304 132 L314 82 L262 106 Z" fill="#e5b8a4"/>
+              <circle cx="220" cy="222" r="118" fill="url(#catFur)"/>
+              <ellipse cx="220" cy="272" rx="58" ry="42" fill="#eed3ac"/>
+              <g stroke="#8a5a2e" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75">
+                <path d="M196 118 q3 16 0 30"/><path d="M220 112 q0 17 0 32"/><path d="M244 118 q-3 16 0 30"/>
+                <path d="M112 216 q18 3 30 12"/><path d="M116 250 q16 -2 28 -10"/>
+                <path d="M328 216 q-18 3 -30 12"/><path d="M324 250 q-16 -2 -28 -10"/>
+              </g>
+              <g>
+                <ellipse cx="176" cy="216" rx="17" ry="20" fill="#fff8ea"/>
+                <ellipse cx="264" cy="216" rx="17" ry="20" fill="#fff8ea"/>
+                <ellipse cx="176" cy="218" rx="11.5" ry="15" fill="#7fa653"/>
+                <ellipse cx="264" cy="218" rx="11.5" ry="15" fill="#7fa653"/>
+                <ellipse cx="176" cy="218" rx="4" ry="11" fill="#241a10"/>
+                <ellipse cx="264" cy="218" rx="4" ry="11" fill="#241a10"/>
+                <circle cx="172" cy="210" r="3.6" fill="#fff"/>
+                <circle cx="260" cy="210" r="3.6" fill="#fff"/>
+              </g>
+              <path d="M208 256 Q220 248 232 256 Q228 268 220 268 Q212 268 208 256Z" fill="#d98a7e"/>
+              <path d="M220 268 q0 10 -12 12 M220 268 q0 10 12 12" stroke="#7c4f26" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+              <g stroke="#fff6e6" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+                <path d="M146 254 L92 244"/><path d="M148 268 L96 272"/>
+                <path d="M294 254 L348 244"/><path d="M292 268 L344 272"/>
+              </g>
+              <ellipse cx="146" cy="256" rx="15" ry="9" fill="#e8a58c" opacity=".45"/>
+              <ellipse cx="294" cy="256" rx="15" ry="9" fill="#e8a58c" opacity=".45"/>
+              <path d="M168 326 Q220 352 272 326 L266 344 Q220 368 174 344 Z" fill="#7c4f26"/>
+              <path d="M220 340 l5.5 11.5 12.5 1.6 -9.2 8.6 2.4 12.4 -11.2 -6.2 -11.2 6.2 2.4 -12.4 -9.2 -8.6 12.5 -1.6Z" fill="#e8c88f"/>
+            </g>
+            <g fill="#f4e3bb">
+              <path d="M66 96 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6Z"/>
+              <path d="M382 300 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2Z"/>
+              <path d="M356 74 a17 17 0 1 0 12 29 a13.5 13.5 0 1 1 -12 -29Z" fill="#e8c88f"/>
+            </g>
+          </svg>
+        </div>
+        <p class="a-cat-caption">梨 哩 · LILY 守 着 星 盘</p>
+      </div>
+    </div>
+
+    <div class="a-section" id="projects">
+      <div class="a-sec-head"><span class="glyph">✦</span><h2 class="serif">正在构建的</h2><span class="line"></span><small>PROJECTS</small></div>
+      <div class="a-cards">
+        <article class="a-card">
+          <span class="no">01 · GITHUB</span>
+          <h3>PeopleManagement</h3><span class="zh">人 事 管 理</span>
+          <p>把人与事整理得井井有条，像排一张星盘——每个位置，都各安其所。</p>
+          <div class="go">查看项目 →</div>
+        </article>
+        <article class="a-card">
+          <span class="no">02 · GITHUB</span>
+          <h3>NetMusic</h3><span class="zh">网 络 音 乐</span>
+          <p>关于音乐的一次构建练习。旋律有它的轨道，代码也有。</p>
+          <div class="go">查看项目 →</div>
+        </article>
+        <article class="a-card">
+          <span class="no">03 · BLOG</span>
+          <h3>myblog</h3><span class="zh">个 人 博 客</span>
+          <p>记录、思考与日常的栖息地。写下来，就是一种温柔的连接。</p>
+          <div class="go">去读一读 →</div>
+        </article>
+      </div>
+
+      <div class="a-lily" id="lily">
+        <div class="paw" aria-hidden="true">🐾</div>
+        <div>
+          <h3 class="serif">和梨哩一起的日常</h3>
+          <p>圆脸的黄棕虎斑猫梨哩（Lily），是这个家的小太阳。她在镜头前演故事，我在镜头后看星盘。</p>
+          <div class="a-links">
+            <span><b>抖音</b>梨哩也是Lily</span>
+            <span><b>INSTAGRAM</b>@kyoya_1111</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="a-contact" id="contact">
+      <div class="virgo">♍</div>
+      <h2 class="serif">星辰之下，慢慢聊</h2>
+      <p>聊占星、聊代码，或者只是聊聊你家的猫。<br>GitHub · Hibariying</p>
+      <a class="mail" href="mailto:hibariyingying@gmail.com">hibariyingying@gmail.com</a>
+    </div>
+
+    <div class="a-foot">
+      <span>雲雀 HIBARI</span><span>沉静地构建 · 温柔地连接</span><span>♍ 土象</span>
+    </div>
+  </div>
+</main>
+
+
+<script>
+(function(){
+  // 星点
+  var box = document.getElementById('stars');
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < 52; i++){
+    var s = document.createElement('i');
+    var size = Math.random() < 0.12 ? 2.6 : (Math.random() < 0.4 ? 1.8 : 1.1);
+    s.style.width = size + 'px'; s.style.height = size + 'px';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top = (Math.random() * 100) + '%';
+    s.style.opacity = (0.25 + Math.random() * 0.75).toFixed(2);
+    if (Math.random() < 0.25){
+      s.className = 'twinkle';
+      s.style.animationDelay = (Math.random() * 3.4) + 's';
+      s.style.animationDuration = (2.4 + Math.random() * 2.6) + 's';
+    }
+    frag.appendChild(s);
+  }
+  box.appendChild(frag);
+
+  // 首屏不在视口时暂停星盘/星点动画
+  var heroA = document.querySelector('.a-hero');
+  if (heroA && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      document.querySelector('.a').classList.toggle('paused', !entries[0].isIntersecting);
+    }, {rootMargin:'80px'}).observe(heroA);
+  }
+
+  // 星盘十二宫符号，处女座高亮
+  var glyphs = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  var g = document.getElementById('zodiacGlyphs');
+  var NS = 'http://www.w3.org/2000/svg';
+  glyphs.forEach(function(ch, idx){
+    var ang = (idx / 12) * Math.PI * 2 - Math.PI / 2;
+    var r = 186;
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', (220 + r * Math.cos(ang)).toFixed(1));
+    t.setAttribute('y', (220 + r * Math.sin(ang) + 7).toFixed(1));
+    var isVirgo = ch === '♍';
+    t.setAttribute('fill', isVirgo ? '#f0cf96' : 'rgba(220,214,196,.55)');
+    if (isVirgo) t.setAttribute('font-size', '27');
+    t.textContent = ch;
+    g.appendChild(t);
+    var tick = document.createElementNS(NS, 'line');
+    var a2 = ang + Math.PI / 12;
+    tick.setAttribute('x1', (220 + 158 * Math.cos(a2)).toFixed(1));
+    tick.setAttribute('y1', (220 + 158 * Math.sin(a2)).toFixed(1));
+    tick.setAttribute('x2', (220 + 168 * Math.cos(a2)).toFixed(1));
+    tick.setAttribute('y2', (220 + 168 * Math.sin(a2)).toFixed(1));
+    tick.setAttribute('stroke', 'rgba(200,155,109,.5)');
+    tick.setAttribute('stroke-width', '1');
+    g.appendChild(tick);
+  });
+})();
+</script>
+</body>
 </html>
